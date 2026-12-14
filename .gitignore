@@ -1,0 +1,35 @@
+
+.vs/
+**/bin/
+**/obj/
+
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+appsettings.Development.json
+appsettings.*.json
+!appsettings.json
+
+.env
+.env.*
+
+# Certificados locales
+*.pfx
+*.pem
+*.key
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de configuración de Visual Studio Code
+*.code-workspace
+.vscode/
+
+# Ignore GitHub's desktop config file
+GitHubDesktop.xml
+
+# Excluir carpetas adicionales
+C:/Users/alfre/source/repos/SupplyChain

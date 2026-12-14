@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Epsilon ERP</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="erp-body">
+    <div class="erp-shell">
+        <aside class="erp-sidebar" id="erpSidebar">
+            <a class="erp-brand" asp-page="/Dashboard/Index">
+                <span class="erp-brand-mark">E</span>
+                <span>Epsilon ERP</span>
+            </a>
+
+            <p class="erp-nav-label">Principal</p>
+            <nav aria-label="Navegación principal">
+                <a class="erp-nav-link @(ViewContext.RouteData.Values["page"]?.ToString() == "/Dashboard/Index" ? "active" : "")" asp-page="/Dashboard/Index">
+                    <span class="erp-nav-icon">?</span> Dashboard
+                </a>
+                <a class="erp-nav-link" asp-page="/Ventas/Index"><span class="erp-nav-icon">?</span> Ventas</a>
+                <a class="erp-nav-link" asp-page="/Compras/Index"><span class="erp-nav-icon">?</span> Compras</a>
+                <a class="erp-nav-link" asp-page="/Inventario/Index"><span class="erp-nav-icon">?</span> Inventario</a>
+            </nav>
+
+            <p class="erp-nav-label mt-4">Gestión</p>
+            <nav aria-label="Navegación de gestión">
+                <a class="erp-nav-link" asp-page="/Clientes/Index"><span class="erp-nav-icon">?</span> Clientes</a>
+                <a class="erp-nav-link" asp-page="/Proveedores/Index"><span class="erp-nav-icon">?</span> Proveedores</a>
+                <a class="erp-nav-link" asp-page="/Reportes/Index"><span class="erp-nav-icon">?</span> Reportes</a>
+                <a class="erp-nav-link" asp-page="/Configuracion/Index"><span class="erp-nav-icon">?</span> Configuración</a>
+            </nav>
+
+            <div class="erp-sidebar-footer">Modo demostración<br /><strong>Datos de prueba</strong></div>
+        </aside>
+
+        <div class="erp-overlay" id="erpOverlay"></div>
+        <div class="erp-main">
+            <header class="erp-topbar">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="erp-menu-button" id="erpMenuButton" type="button" aria-label="Abrir menú">?</button>
+                    <p class="erp-breadcrumb">Epsilon ERP / @ViewData["Title"]</p>
+                </div>
+                <div class="erp-user">
+                    <span>Administrador de prueba</span>
+                    <span class="erp-avatar">AD</span>
+                </div>
+            </header>
+
+            <main class="erp-content" role="main">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const menuButton = document.getElementById('erpMenuButton');
+        const sidebar = document.getElementById('erpSidebar');
+        const overlay = document.getElementById('erpOverlay');
+
+        function toggleErpMenu() {
+            sidebar.classList.toggle('is-open');
+            overlay.classList.toggle('is-visible');
+        }
+
+        menuButton?.addEventListener('click', toggleErpMenu);
+        overlay?.addEventListener('click', toggleErpMenu);
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

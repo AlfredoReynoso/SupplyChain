@@ -1,0 +1,74 @@
+@page
+@{
+    Layout = "_ErpLayout";
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="erp-page-heading">
+    <div>
+        <h1>Buenos días, administrador</h1>
+        <p>Este es un resumen de la actividad de tu empresa.</p>
+    </div>
+    <a class="erp-button" href="#accesos-rapidos">+ Nueva operación</a>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <article class="erp-stat-card">
+            <span class="erp-stat-label">Ventas del mes</span>
+            <p class="erp-stat-value">€48.250</p>
+            <span class="erp-stat-trend">? 12,5% vs. mes anterior</span>
+        </article>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <article class="erp-stat-card">
+            <span class="erp-stat-label">Pedidos pendientes</span>
+            <p class="erp-stat-value">24</p>
+            <span class="erp-stat-trend">? 8,2% esta semana</span>
+        </article>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <article class="erp-stat-card">
+            <span class="erp-stat-label">Productos en stock</span>
+            <p class="erp-stat-value">1.284</p>
+            <span class="erp-stat-trend">? 4,1% este mes</span>
+        </article>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <article class="erp-stat-card">
+            <span class="erp-stat-label">Clientes activos</span>
+            <p class="erp-stat-value">356</p>
+            <span class="erp-stat-trend">? 6 nuevos este mes</span>
+        </article>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-xl-8">
+        <section class="erp-panel">
+            <h2 class="erp-panel-title">Operaciones recientes</h2>
+            <div class="table-responsive">
+                <table class="erp-table">
+                    <thead>
+                        <tr><th>Referencia</th><th>Cliente / proveedor</th><th>Fecha</th><th>Estado</th><th>Total</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>ORD-2026-0148</strong></td><td>Comercial Norte</td><td>18 jun 2026</td><td><span class="erp-status">Completado</span></td><td>€2.450</td></tr>
+                        <tr><td><strong>OC-2026-0092</strong></td><td>Distribuciones Sol</td><td>17 jun 2026</td><td><span class="erp-status">En proceso</span></td><td>€1.820</td></tr>
+                        <tr><td><strong>ORD-2026-0147</strong></td><td>Grupo Horizonte</td><td>16 jun 2026</td><td><span class="erp-status">Completado</span></td><td>€780</td></tr>
+                        <tr><td><strong>OC-2026-0091</strong></td><td>Logística Central</td><td>15 jun 2026</td><td><span class="erp-status">Pendiente</span></td><td>€3.120</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+    <div class="col-xl-4" id="accesos-rapidos">
+        <section class="erp-panel">
+            <h2 class="erp-panel-title">Accesos rápidos</h2>
+            <a class="erp-quick-link" asp-page="/Ventas/Index">Registrar una venta <span class="float-end">?</span></a>
+            <a class="erp-quick-link" asp-page="/Compras/Index">Crear una orden de compra <span class="float-end">?</span></a>
+            <a class="erp-quick-link" asp-page="/Inventario/Index">Consultar inventario <span class="float-end">?</span></a>
+            <a class="erp-quick-link" asp-page="/Reportes/Index">Ver reportes <span class="float-end">?</span></a>
+        </section>
+    </div>
+</div>
